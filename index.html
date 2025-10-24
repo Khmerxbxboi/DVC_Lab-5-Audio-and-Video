@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Angkor Media Player</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #faf7f1;
+      color: #222;
+    }
+    h1 {
+      text-align: center;
+      color: #60492c;
+    }
+    video, audio {
+      width: 100%;
+      max-width: 600px;
+      display: block;
+      margin: 20px auto;
+      border: 2px solid #c8b796;
+      border-radius: 8px;
+      background: #000;
+    }
+    .controls {
+      text-align: center;
+      margin-top: 10px;
+    }
+    button {
+      margin: 5px;
+      padding: 8px 14px;
+      background-color: #c8b796;
+      color: #000;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #b39b72;
+    }
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.9em;
+      color: #555;
+    }
+    a {
+      color: #60492c;
+    }
+  </style>
+</head>
+<body>
+  <h1>Angkor Media Player</h1>
+
+  <video id="myVideo" controls>
+    <source src="media/angkor.mp4" type="video/mp4">
+    <source src="media/angkor.webm" type="video/webm">
+    <track src="captions.vtt" kind="subtitles" srclang="en" label="English" default>
+    Your browser does not support the video tag.
+  </video>
+
+  <div class="controls">
+    <button id="playBtn">Play</button>
+    <button id="pauseBtn">Pause</button>
+    <button id="muteBtn">Mute</button>
+    <button id="unmuteBtn">Unmute</button>
+  </div>
+
+  <audio id="myAudio" controls>
+    <source src="media/angkor.mp3" type="audio/mpeg">
+    <source src="media/angkor.ogg" type="audio/ogg">
+    Your browser does not support the audio tag.
+  </audio>
+
+  <footer>
+    <p>Inspired by <a href="https://p5js.org" target="_blank">p5.js data visualization example</a> — adapted for HTMLMediaElement practice.</p>
+  </footer>
+
+  <script>
+    const video = document.getElementById('myVideo');
+    const playBtn = document.getElementById('playBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const muteBtn = document.getElementById('muteBtn');
+    const unmuteBtn = document.getElementById('unmuteBtn');
+
+    playBtn.addEventListener('click', () => video.play());
+    pauseBtn.addEventListener('click', () => video.pause());
+    muteBtn.addEventListener('click', () => video.muted = true);
+    unmuteBtn.addEventListener('click', () => video.muted = false);
+  </script>
+</body>
+</html>
